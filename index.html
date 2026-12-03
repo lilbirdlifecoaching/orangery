@@ -506,6 +506,21 @@ nav {
 .service-body { font-size: 14px; color: var(--muted); line-height: 1.7; }
 
 /* ══════════════════════════════════
+   ORIGIN STORY SECTION
+══════════════════════════════════ */
+.story-section { background: var(--stone); }
+.story-grid { display: grid; grid-template-columns: 5fr 4fr; gap: 64px; align-items: center; }
+.story-text h2 { font-family: var(--font-display); font-size: clamp(28px, 3.4vw, 44px); font-weight: 400; color: var(--char); line-height: 1.2; margin-bottom: 24px; }
+.story-text h2 em { font-style: italic; color: var(--rust); }
+.story-text p { font-size: 16px; color: var(--muted); line-height: 1.75; margin-bottom: 18px; max-width: 54ch; }
+.story-text p.story-lead { font-family: var(--font-display); font-size: 21px; font-style: italic; color: var(--char-light); line-height: 1.5; }
+.story-quote { margin: 26px 0; padding: 4px 0 4px 22px; border-left: 3px solid var(--rust); font-family: var(--font-display); font-size: 22px; font-style: italic; line-height: 1.45; color: var(--char); max-width: 46ch; }
+.story-quote cite { display: block; margin-top: 8px; font-family: var(--font-body); font-size: 12px; font-style: normal; color: var(--muted); }
+.story-text p.story-invite { font-family: var(--font-display); font-size: 20px; color: var(--char); line-height: 1.5; margin-top: 8px; max-width: 46ch; }
+.story-art { display: flex; justify-content: center; }
+.story-art svg { width: 100%; max-width: 360px; height: auto; display: block; }
+
+/* ══════════════════════════════════
    PIVOT SECTION
 ══════════════════════════════════ */
 .pivot-section { background: var(--char-mid); }
@@ -586,20 +601,30 @@ footer {
   padding-top: calc(72px + 52px);
 }
 
-/* Pivot: enters from services (off-white) with right-high angle */
-.pivot-section {
+/* Story: enters from services (off-white) with right-high angle */
+.story-section {
   margin-top: -52px;
   clip-path: polygon(0 0, 100% 52px, 100% 100%, 0 100%);
+  padding-top: 0;
+}
+.story-section .section-inner {
+  padding-top: calc(72px + 52px);
+}
+
+/* Pivot: enters from story (stone) with left-high angle */
+.pivot-section {
+  margin-top: -52px;
+  clip-path: polygon(0 52px, 100% 0, 100% 100%, 0 100%);
   padding-top: 0;
 }
 .pivot-section .section-inner {
   padding-top: calc(72px + 52px);
 }
 
-/* CTA: enters from pivot (char-mid) with left-high angle into darkest char */
+/* CTA: enters from pivot (char-mid) with right-high angle into darkest char */
 .cta-section {
   margin-top: -52px;
-  clip-path: polygon(0 52px, 100% 0, 100% 100%, 0 100%);
+  clip-path: polygon(0 0, 100% 52px, 100% 100%, 0 100%);
 }
 .cta-section .section-inner {
   padding-top: calc(64px + 52px);
@@ -615,8 +640,9 @@ footer {
 .stone-section   { position: relative; z-index: 2; }
 .dark-section    { position: relative; z-index: 3; }
 .services-section{ position: relative; z-index: 4; }
-.pivot-section   { position: relative; z-index: 5; }
-.cta-section     { position: relative; z-index: 6; }
+.story-section   { position: relative; z-index: 5; }
+.pivot-section   { position: relative; z-index: 6; }
+.cta-section     { position: relative; z-index: 7; }
 
 /* Mobile: reduce angle depth so it doesn't look too steep on narrow screens */
 @media (max-width: 900px) {
@@ -625,9 +651,14 @@ footer {
   .dark-section .section-inner { padding-top: calc(52px + 32px); }
   .services-section { clip-path: polygon(0 32px, 100% 0, 100% 100%, 0 100%); margin-top: -32px; }
   .services-section .section-inner { padding-top: calc(52px + 32px); }
-  .pivot-section    { clip-path: polygon(0 0, 100% 32px, 100% 100%, 0 100%); margin-top: -32px; }
+  .story-section    { clip-path: polygon(0 0, 100% 32px, 100% 100%, 0 100%); margin-top: -32px; }
+  .story-section .section-inner { padding-top: calc(52px + 32px); }
+  .pivot-section    { clip-path: polygon(0 32px, 100% 0, 100% 100%, 0 100%); margin-top: -32px; }
   .pivot-section .section-inner { padding-top: calc(52px + 32px); }
-  .cta-section      { clip-path: polygon(0 32px, 100% 0, 100% 100%, 0 100%); margin-top: -32px; }
+  .cta-section      { clip-path: polygon(0 0, 100% 32px, 100% 100%, 0 100%); margin-top: -32px; }
+  .story-grid { grid-template-columns: 1fr; gap: 36px; }
+  .story-art { order: -1; }
+  .story-art svg { max-width: 220px; }
   .cta-section .section-inner { padding-top: calc(64px + 32px); }
 }
 
@@ -1117,6 +1148,60 @@ footer {
   </div>
 </section>
 
+
+<!-- ══════════ ORIGIN STORY ══════════ -->
+<section class="story-section" id="story">
+  <div class="section-inner">
+    <div class="story-grid">
+      <div class="story-text fade-up">
+        <span class="eyebrow">Where the name comes from</span>
+        <h2>What grew in our front yard is now growing in <em>churches.</em></h2>
+        <p class="story-lead">Orangery Solutions didn't begin as a business plan. It started as a way of life.</p>
+        <p>Years ago, in the middle of one of the hardest seasons we'd ever faced, a friend looked at our family and said:</p>
+        <blockquote class="story-quote">&ldquo;You're like an orange tree, planted right in the front yard. People walk by, take what they need, and leave nourished.&rdquo;</blockquote>
+        <p>That image wrecked me, in the best way. (In fact, I planted an orange tree in our front yard that same week!)</p>
+        <p>At the time, we were living in an under-resourced community, doing everything we could to create safe spaces, connection, and hope. We didn't have much, but we had intentional culture, one built on generosity, trust, and people-first values. And it changed everything.</p>
+        <p>Years later, I started to wonder: what if healthy culture wasn't the exception in churches&hellip; but the standard?</p>
+        <p>That question became Orangery, a space where leaders and teams don't just survive, they thrive. Like orange trees in an orangery, we create the conditions where people grow all year long. Today, we help churches build cultures that nourish, retain, and multiply healthy leadership from the inside out.</p>
+        <p class="story-invite">If you've ever wondered what your church team could look like at its very best, this is your invitation to find out.</p>
+      </div>
+      <div class="story-art fade-up">
+      <svg viewBox="0 0 360 400" role="img" aria-label="An orange tree growing in a front yard">
+        <ellipse cx="180" cy="372" rx="150" ry="14" fill="#d8cfc0"/>
+        <path d="M172 372 C174 320 170 280 164 240 L196 240 C190 280 186 320 188 372 Z" fill="#5a4636"/>
+        <path d="M180 270 C160 250 140 236 118 232" stroke="#5a4636" stroke-width="7" fill="none" stroke-linecap="round"/>
+        <path d="M182 258 C204 238 226 228 248 226" stroke="#5a4636" stroke-width="7" fill="none" stroke-linecap="round"/>
+        <g fill="#7a9980">
+          <circle cx="180" cy="130" r="92"/>
+          <circle cx="116" cy="170" r="62"/>
+          <circle cx="246" cy="168" r="64"/>
+          <circle cx="150" cy="86" r="52"/>
+          <circle cx="214" cy="90" r="50"/>
+        </g>
+        <g fill="#3a4840" opacity="0.28">
+          <circle cx="196" cy="160" r="70"/>
+          <circle cx="250" cy="190" r="44"/>
+        </g>
+        <g fill="#c8543a">
+          <circle cx="140" cy="130" r="14"/>
+          <circle cx="206" cy="102" r="14"/>
+          <circle cx="238" cy="160" r="14"/>
+          <circle cx="170" cy="188" r="14"/>
+          <circle cx="104" cy="186" r="13"/>
+          <circle cx="212" cy="204" r="13"/>
+        </g>
+        <g fill="#f3f0e8" opacity="0.35">
+          <circle cx="135" cy="124" r="4"/>
+          <circle cx="201" cy="96" r="4"/>
+          <circle cx="233" cy="154" r="4"/>
+          <circle cx="165" cy="182" r="4"/>
+        </g>
+        <path d="M60 372 q10 -22 20 0 M82 372 q8 -16 16 0 M278 372 q9 -20 18 0 M300 372 q7 -14 14 0" stroke="#7a9980" stroke-width="3" fill="none" stroke-linecap="round"/>
+      </svg>
+      </div>
+    </div>
+  </div>
+</section>
 
 <!-- ══════════ PIVOT SECTION ══════════ -->
 <section class="pivot-section">
